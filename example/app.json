@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Keyglide",
+    "slug": "keyglide-example",
+    "version": "1.0.0",
+    "platforms": ["android"],
+    "android": { "package": "dev.keyglide.example" }
+  }
+}

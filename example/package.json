@@ -1,0 +1,16 @@
+{
+  "name": "keyglide-example",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.tsx",
+  "scripts": {
+    "android": "expo run:android",
+    "start": "expo start --dev-client"
+  },
+  "dependencies": {
+    "expo": "~57.0.28",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "keyglide": "file:.."
+  }
+}
