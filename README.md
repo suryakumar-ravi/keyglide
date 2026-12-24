@@ -25,6 +25,77 @@
 - A header should stay put while the list and text box under it move.
 - A background picture shouldn't move or change size with the keyboard.
 
+## Features, and what each one does for you
+
+### Moves with the keyboard, not after it
+
+Android tells an app where the keyboard is on every frame of its animation. `Keyglide` listens in native code and puts your content in the right place on that same frame.
+
+*What you get:* the text box looks attached to the keyboard, as in the messaging apps people use every day. A busy JavaScript thread, such as one loading messages, doesn't hold the movement up.
+
+### Lays out once
+
+Changing a view's height on every frame makes a long list measure itself again and again. `Keyglide` slides the content while the keyboard moves, and changes its height once, when the keyboard has stopped.
+
+*What you get:* far less work during the animation, which matters most on long chats and slower phones.
+
+### Lands without a jump
+
+The new height and the end of the slide reach the screen in the same frame.
+
+*What you get:* no flicker or bounce as the keyboard settles, a common flaw when a slide is handed over to layout.
+
+### Changes direction halfway
+
+If the keyboard is reopened while it's still closing, the content turns round from where it is.
+
+*What you get:* quick taps in and out of the text box don't leave the text box stranded in the wrong place.
+
+### Works out its own offsets
+
+The view measures the space between itself and the bottom of its window.
+
+*What you get:* no `keyboardVerticalOffset` to guess. Put it above a tab bar, in an edge-to-edge screen or in a `Modal`, and move it later, without changing a number.
+
+### Covers your bottom padding
+
+Room left for the navigation bar isn't needed while the keyboard is up. `spare` says how much of it the keyboard may cover.
+
+*What you get:* no empty strip between the text box and the keyboard.
+
+### Keeps backgrounds still
+
+`KeyglideStill` holds a wallpaper or pattern in place, at the same size, while the messages move over it.
+
+*What you get:* a chat wallpaper that doesn't slide or stretch each time someone types.
+
+### Tells you at the right moment
+
+`useKeyboardOpen` changes as the keyboard starts to move. `useKeyboardRest` calls back once it has stopped and the content is laid out.
+
+*What you get:* fold a toolbar away as the keyboard starts up, and scroll to a message once the list has its final height, with no `setTimeout`.
+
+### Small, and easy to add or take out
+
+About 10 kB to download, no dependencies, no provider round your app and no settings to change. Written in Kotlin and TypeScript, with types included.
+
+*What you get:* you can try it on one screen today, and remove it by deleting one tag.
+
+## Next to `KeyboardAvoidingView`
+
+On Android:
+
+| | `KeyboardAvoidingView` | `Keyglide` |
+|---|---|---|
+| When content moves | After the keyboard has opened or closed | On every frame, with it |
+| Who moves it | JavaScript and layout | Native code |
+| Offset for headers and tab bars | You work out `keyboardVerticalOffset` | Measured |
+| Background that stays still | Yours to build | `KeyglideStill` |
+| Told when the content is laid out | No | `useKeyboardRest` |
+| In Expo Go | Yes | No, it needs a build |
+
+On iOS, `Keyglide` *is* a `KeyboardAvoidingView`, so one tag covers both.
+
 ## Install
 
 ```sh
