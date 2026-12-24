@@ -1,6 +1,6 @@
 {
   "name": "keyglide",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Smooth keyboard movement for React Native and Expo on Android: your text box and list rise and fall with the keyboard, frame by frame. Native, with no provider, no animation library and no dependencies.",
   "keywords": ["react-native", "expo", "expo-module", "android", "keyboard", "keyboard-avoiding-view", "keyboardavoidingview", "keyboard-animation", "keyboard-aware", "soft-keyboard", "ime", "window-insets", "edge-to-edge", "text-input", "chat", "chat-input"],
   "license": "MIT",
