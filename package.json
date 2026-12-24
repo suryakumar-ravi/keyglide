@@ -1,0 +1,32 @@
+{
+  "name": "keyglide",
+  "version": "0.1.0",
+  "description": "A view for React Native and Expo whose content moves up and down with the Android keyboard, frame by frame. The movement runs in native code, with one layout at the end, and needs no provider and no animation library.",
+  "keywords": ["react-native", "expo", "expo-module", "android", "keyboard", "soft-keyboard", "ime", "keyboard-animation", "keyboard-avoiding", "window-insets", "edge-to-edge", "text-input"],
+  "license": "MIT",
+  "author": "Surya",
+  "repository": { "type": "git", "url": "git+https://github.com/suryakumar-ravi/keyglide.git" },
+  "homepage": "https://github.com/suryakumar-ravi/keyglide#readme",
+  "bugs": { "url": "https://github.com/suryakumar-ravi/keyglide/issues" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "android/build.gradle", "android/src/main", "expo-module.config.json", "README.md", "CHANGELOG.md", "LICENSE"],
+  "sideEffects": false,
+  "engines": { "node": ">=20" },
+  "workspaces": ["example"],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:android": "cd example/android && ./gradlew :keyglide:testDebugUnitTest",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": { "expo": ">=57.0.0", "react": "*", "react-native": "*" },
+  "devDependencies": {
+    "@types/react": "~19.2.18",
+    "@types/react-test-renderer": "^19.1.0",
+    "react-test-renderer": "19.2.3",
+    "typescript": "~6.0.3",
+    "vitest": "^5.0.3"
+  }
+}
