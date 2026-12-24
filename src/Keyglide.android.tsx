@@ -66,8 +66,8 @@ export function KeyglideStill({ children }: KeyglideStillProps) {
 }
 
 const styles = StyleSheet.create({
-  view: { flex: 1, overflow: 'hidden' },
+  view: { flex: 1 },
   content: { flex: 1 },
-  still: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden' },
+  still: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
   top: { position: 'absolute', top: 0, right: 0, left: 0 },
 });

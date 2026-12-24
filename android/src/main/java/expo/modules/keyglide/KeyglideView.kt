@@ -1,6 +1,8 @@
 package expo.modules.keyglide
 
 import android.content.Context
+import android.graphics.Rect
+import android.view.View
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsAnimationCompat
@@ -28,7 +30,9 @@ class KeyglideView(context: Context, appContext: AppContext) : ReactLaidOutView(
   private val spot = IntArray(2)
 
   init {
-    clipChildren = true
+    // Cut off at this view's edges only, not at the content's, which moves: see KeyglideStillView.clip().
+    clipChildren = false
+    clipToPadding = false
     ViewCompat.setWindowInsetsAnimationCallback(
       this,
       object : WindowInsetsAnimationCompat.Callback(DISPATCH_MODE_CONTINUE_ON_SUBTREE) {
@@ -106,7 +110,12 @@ class KeyglideView(context: Context, appContext: AppContext) : ReactLaidOutView(
     if (changed && isAttachedToWindow) post { measureBelow() }
   }
 
-  override fun onViewAdded(child: android.view.View) {
+  override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+    super.onSizeChanged(w, h, oldw, oldh)
+    clipBounds = Rect(0, 0, w, h)
+  }
+
+  override fun onViewAdded(child: View) {
     super.onViewAdded(child)
     child.translationY = glide.offset
   }
