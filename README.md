@@ -77,7 +77,7 @@ Room left for the navigation bar isn't needed while the keyboard is up. `spare` 
 
 ### Small, and easy to add or take out
 
-About 10 kB to download, no dependencies, no provider round your app and no settings to change. Written in Kotlin and TypeScript, with types included.
+About 12 kB to download, no dependencies, no provider round your app and no settings to change. Written in Kotlin and TypeScript, with types included.
 
 *What you get:* you can try it on one screen today, and remove it by deleting one tag.
 
